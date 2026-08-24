@@ -1,0 +1,13 @@
+"use client";
+import {useMemo,useState} from "react";
+import AppLayout from "@/components/layout/AppLayout";
+import {HPU2_KPIS,KPI_CATEGORIES} from "@/data/organizations/hpu2/kpis";
+const labels:Record<string,string>={COMPLETED:"Đạt / vượt",ON_TRACK:"Đúng tiến độ",AT_RISK:"Cần theo dõi"};
+export default function Page(){
+ const [category,setCategory]=useState("ALL"),[keyword,setKeyword]=useState("");
+ const data=useMemo(()=>HPU2_KPIS.filter(x=>(category==="ALL"||x.categoryCode===category)&&`${x.code} ${x.name}`.toLowerCase().includes(keyword.toLowerCase())),[category,keyword]);
+ return <AppLayout><section className="page-intro kpi-page-intro"><div><h2>Bộ chỉ tiêu KPI</h2><p>Bộ KPI chính năm học 2026 – 2027, dùng làm Mock Data xuyên suốt cho giao việc, đăng ký và đánh giá.</p></div><div className="kpi-source-badge">Bộ KPI 2026–2027</div></section>
+ <section className="kpi-summary"><article><strong>{KPI_CATEGORIES.length}</strong><span>Nhóm lĩnh vực</span></article><article><strong>{HPU2_KPIS.length}</strong><span>Chỉ tiêu đang Demo</span></article><article><strong>{HPU2_KPIS.filter(x=>x.status==="COMPLETED").length}</strong><span>Đạt / vượt chỉ tiêu</span></article><article><strong>{HPU2_KPIS.filter(x=>x.status==="AT_RISK").length}</strong><span>Cần theo dõi</span></article></section>
+ <section className="panel kpi-browser"><div className="kpi-toolbar"><input value={keyword} onChange={e=>setKeyword(e.target.value)} placeholder="Tìm mã KPI hoặc nội dung chỉ tiêu..." className="kpi-search"/><span>{data.length} chỉ tiêu</span></div><div className="kpi-layout"><aside className="kpi-categories"><button className={category==="ALL"?"active":""} onClick={()=>setCategory("ALL")}><b>Tất cả</b><span>{HPU2_KPIS.length}</span></button>{KPI_CATEGORIES.map(c=><button key={c.code} className={category===c.code?"active":""} onClick={()=>setCategory(c.code)}><div><b>{c.id}. {c.name}</b><small>{c.code}</small></div><span>{HPU2_KPIS.filter(x=>x.categoryCode===c.code).length}</span></button>)}</aside>
+ <div className="kpi-table-wrap"><table className="kpi-table"><thead><tr><th>Mã KPI</th><th>Nội dung chỉ tiêu</th><th>ĐVT</th><th>Chu kỳ</th><th>Chỉ tiêu</th><th>Kết quả Demo</th><th>Tiến độ</th></tr></thead><tbody>{data.map(x=><tr key={x.id}><td><b className="kpi-code">{x.code}</b></td><td><div className="kpi-name">{x.name}</div></td><td>{x.unit}</td><td>{x.cycle}</td><td><b>{x.target}</b></td><td><span className={`kpi-status ${x.status?.toLowerCase()}`}>{labels[x.status??"ON_TRACK"]}</span><small className="kpi-current">{x.currentValue}</small></td><td><div className="progress-cell"><div><i style={{width:`${x.progress??0}%`}}/></div><span>{x.progress??0}%</span></div></td></tr>)}</tbody></table></div></div></section></AppLayout>
+}
