@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ORGANIZATION } from "@/config/organization";
@@ -29,15 +28,23 @@ const TITLES: Record<string, string> = {
   "/login": "Đăng nhập Demo",
 };
 
-export default function Header() {
+export default function Header({ menuId = "mobile-menu-toggle" }: { menuId?: string }) {
   const pathname = usePathname();
-  const { currentUser, role, logout } = useAuth();
+  const { currentUser, logout } = useAuth();
   const title = TITLES[pathname] ?? ORGANIZATION.systemName;
 
   return (
     <header className="header">
       <div className="header-org">
-        <div className="menu-button">☰</div>
+        <label
+          htmlFor={menuId}
+          className="menu-button"
+          aria-label="Mở hoặc đóng menu"
+          title="Menu"
+        >
+          <span aria-hidden="true">☰</span>
+        </label>
+
         <div>
           <div className="org-name">{ORGANIZATION.name.toUpperCase()}</div>
           <div className="org-slogan">Trách nhiệm - Sáng tạo - Phát triển</div>

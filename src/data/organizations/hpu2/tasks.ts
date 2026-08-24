@@ -1,18 +1,97 @@
-export type TaskStatus = "COMPLETED" | "IN_PROGRESS" | "DELAYED" | "NOT_STARTED";
+import type { Task } from "@/types/task";
 
-export interface DemoTask {
-  id: string;
-  title: string;
-  unit: string;
-  status: TaskStatus;
-  dueDate: string;
-  progress: number;
-}
-
-export const tasks: DemoTask[] = [
-  { id: "TASK-001", title: "Hoàn thành báo cáo tổng kết năm học 2024-2025", unit: "Phòng Đào tạo", status: "IN_PROGRESS", dueDate: "25/08/2025", progress: 65 },
-  { id: "TASK-002", title: "Xây dựng kế hoạch tuyển sinh năm 2026", unit: "Phòng Quản lý đào tạo", status: "IN_PROGRESS", dueDate: "28/08/2025", progress: 40 },
-  { id: "TASK-003", title: "Báo cáo kiểm định chất lượng chương trình đào tạo", unit: "Phòng Khảo thí & ĐBCL", status: "DELAYED", dueDate: "20/08/2025", progress: 55 },
-  { id: "TASK-004", title: "Hoàn thiện kế hoạch công tác năm học", unit: "Phòng Tổ chức cán bộ", status: "COMPLETED", dueDate: "15/08/2025", progress: 100 },
-  { id: "TASK-005", title: "Chuẩn bị hồ sơ đánh giá", unit: "Khoa Ngữ văn", status: "NOT_STARTED", dueDate: "05/09/2025", progress: 0 },
+export const tasks: Task[] = [
+  {
+    id: "task-001", code: "CV-2026-001",
+    title: "Hoàn thiện kế hoạch hành động năm học 2026–2027 của đơn vị",
+    description: "Rà soát mục tiêu, nhiệm vụ, sản phẩm đầu ra, tiến độ và đầu mối chịu trách nhiệm.",
+    schoolYear: "2026 – 2027", kpiId: "kpi-QT01", kpiCode: "QT01",
+    unitId: "dt", unitName: "Phòng Đào tạo", assigneeId: "u03", assigneeName: "Trưởng đơn vị",
+    assignerName: "Lãnh đạo Nhà trường", deadline: "2026-09-15",
+    progress: 65, status: "IN_PROGRESS", priority: "HIGH",
+  },
+  {
+    id: "task-002", code: "CV-2026-002",
+    title: "Tổng hợp và xác nhận báo cáo KPI học kỳ I",
+    description: "Kiểm tra số liệu, minh chứng và thời hạn nộp báo cáo của các đơn vị.",
+    schoolYear: "2026 – 2027", kpiId: "kpi-QT02", kpiCode: "QT02",
+    unitId: "tc", unitName: "Phòng Tổ chức cán bộ",
+    assignerName: "Lãnh đạo Nhà trường", deadline: "2027-01-20",
+    progress: 25, status: "PENDING", priority: "HIGH",
+  },
+  {
+    id: "task-003", code: "CV-2026-003",
+    title: "Chuẩn hóa nhiệm vụ trọng tâm theo nguyên tắc 6 rõ",
+    description: "Bổ sung người phụ trách, nguồn lực, sản phẩm đầu ra và mốc thời gian cho từng nhiệm vụ.",
+    schoolYear: "2026 – 2027", kpiId: "kpi-QT04", kpiCode: "QT04",
+    unitId: "tc", unitName: "Phòng Tổ chức cán bộ",
+    assignerName: "Lãnh đạo Nhà trường", deadline: "2026-10-30",
+    progress: 40, status: "IN_PROGRESS", priority: "HIGH",
+  },
+  {
+    id: "task-004", code: "CV-2026-004",
+    title: "Rà soát và số hóa hồ sơ thuộc danh mục bắt buộc",
+    description: "Hoàn thiện metadata, phân quyền và cập nhật tài liệu trên kho lưu trữ điện tử.",
+    schoolYear: "2026 – 2027", kpiId: "kpi-CCHC05", kpiCode: "CCHC05",
+    unitId: "cntt", unitName: "Trung tâm Công nghệ Thông tin", assigneeId: "u01", assigneeName: "Quản trị hệ thống",
+    assignerName: "Trưởng đơn vị", deadline: "2026-12-15",
+    progress: 72, status: "IN_PROGRESS", priority: "MEDIUM",
+  },
+  {
+    id: "task-005", code: "CV-2026-005",
+    title: "Triển khai cập nhật chương trình đào tạo theo chuẩn đầu ra",
+    description: "Phối hợp các khoa rà soát, cập nhật và tổng hợp kết quả thực hiện.",
+    schoolYear: "2026 – 2027", kpiId: "kpi-DT01", kpiCode: "DT01",
+    unitId: "dt", unitName: "Phòng Đào tạo", assigneeId: "u04", assigneeName: "Chuyên viên",
+    assignerName: "Trưởng đơn vị", deadline: "2027-03-31",
+    progress: 15, status: "IN_PROGRESS", priority: "HIGH",
+  },
+  {
+    id: "task-006", code: "CV-2026-006",
+    title: "Xây dựng Dashboard điều hành chuyên ngành",
+    description: "Thiết kế Dashboard kết nối dữ liệu dùng chung và phục vụ theo dõi chỉ tiêu điều hành.",
+    schoolYear: "2026 – 2027", kpiId: "kpi-CĐS05", kpiCode: "CĐS05",
+    unitId: "cntt", unitName: "Trung tâm Công nghệ Thông tin", assigneeId: "u01", assigneeName: "Quản trị hệ thống",
+    assignerName: "Lãnh đạo Nhà trường", deadline: "2027-02-28",
+    progress: 55, status: "IN_PROGRESS", priority: "HIGH",
+  },
+  {
+    id: "task-007", code: "CV-2026-007",
+    title: "Rà soát và cập nhật tỷ lệ tài khoản định danh số",
+    description: "Đối soát danh sách tài khoản, hỗ trợ kích hoạt và tổng hợp tỷ lệ sử dụng.",
+    schoolYear: "2026 – 2027", kpiId: "kpi-CĐS07", kpiCode: "CĐS07",
+    unitId: "cntt", unitName: "Trung tâm Công nghệ Thông tin",
+    assignerName: "Trưởng đơn vị", deadline: "2026-11-30",
+    progress: 100, status: "COMPLETED", priority: "MEDIUM",
+  },
+  {
+    id: "task-008", code: "CV-2026-008",
+    title: "Tổ chức chương trình bồi dưỡng kỹ năng số cơ bản",
+    description: "Xây dựng kế hoạch, danh sách đối tượng và tổng hợp kết quả hoàn thành khóa học.",
+    schoolYear: "2026 – 2027", kpiId: "kpi-BD01", kpiCode: "BD01",
+    unitId: "cntt", unitName: "Trung tâm Công nghệ Thông tin",
+    assignerName: "Lãnh đạo Nhà trường", deadline: "2027-04-15",
+    progress: 10, status: "PENDING", priority: "MEDIUM",
+  },
+  {
+    id: "task-009", code: "CV-2026-009",
+    title: "Triển khai mô hình hợp tác Trường – Địa phương – Trường phổ thông",
+    description: "Hoàn thiện hồ sơ, kế hoạch phối hợp và sản phẩm đầu ra của mô hình thử nghiệm.",
+    schoolYear: "2026 – 2027", kpiId: "kpi-HT05", kpiCode: "HT05",
+    unitId: "nn", unitName: "Khoa Ngoại ngữ",
+    assignerName: "Lãnh đạo Nhà trường", deadline: "2026-08-31",
+    progress: 35, status: "OVERDUE", priority: "HIGH",
+  },
+  {
+    id: "task-010", code: "CV-2026-010",
+    title: "Tổng hợp sáng kiến, giải pháp cải tiến có minh chứng áp dụng",
+    description: "Thu thập hồ sơ, xác nhận minh chứng và đề xuất công nhận sáng kiến.",
+    schoolYear: "2026 – 2027", kpiId: "kpi-TĐ03", kpiCode: "TĐ03",
+    unitId: "tc", unitName: "Phòng Tổ chức cán bộ",
+    assignerName: "Lãnh đạo Nhà trường", deadline: "2027-05-30",
+    progress: 0, status: "DRAFT", priority: "LOW",
+  },
 ];
+
+// Backward-compatible alias for existing imports.
+export const HPU2_TASKS = tasks;
