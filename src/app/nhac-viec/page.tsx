@@ -1,0 +1,5 @@
+"use client";
+import {useState} from "react";
+import AppLayout from "@/components/layout/AppLayout";
+const notices=[["Nhắc công việc OFF-2026-005","Còn 1 ngày đến hạn","Cao"],["Cập nhật tiến độ OFF-2026-002","Đã quá 2 ngày chưa cập nhật","Trung bình"],["Bổ sung minh chứng EV-104","Minh chứng bị từ chối","Cao"]];
+export default function NhacViec(){const [m,setM]=useState("");return <AppLayout><section className="page-intro"><div><h2>Đôn đốc & Cảnh báo</h2><p>Nhắc việc và leo thang công việc theo 3 cấp độ.</p></div><button className="btn btn-primary" onClick={()=>setM("Đã gửi nhắc việc Mock Data.")}>Gửi nhắc việc</button></section><section className="panel"><table><thead><tr><th>Nội dung</th><th>Mốc</th><th>Mức độ</th><th>Thao tác</th></tr></thead><tbody>{notices.map(n=><tr key={n[0]}><td>{n[0]}</td><td>{n[1]}</td><td>{n[2]}</td><td><button className="btn btn-sm btn-outline" onClick={()=>setM(`Đã kích hoạt đôn đốc: ${n[0]}`)}>Đôn đốc</button></td></tr>)}</tbody></table>{m&&<div className="task-form-message">{m}</div>}</section></AppLayout>}

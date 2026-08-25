@@ -1,113 +1,14 @@
-export type NavChild = {
-  id: string;
-  label: string;
-  href: string;
-  roles?: string[];
-};
-
-export type NavItem = {
-  id: string;
-  label: string;
-  href: string;
-  icon: string;
-  roles?: string[];
-  children?: NavChild[];
-};
+export type NavChild = { id:string; label:string; href:string; roles?: string[]; };
+export type NavItem = { id:string; label:string; href:string; icon:string; roles?: string[]; children?: NavChild[]; };
 
 export const NAVIGATION: NavItem[] = [
-  { id: "dashboard", label: "Tổng quan", href: "/dashboard", icon: "▦" },
-
-  {
-    id: "setup", label: "① Thiết lập", href: "/setup", icon: "⚙",
-    children: [
-      { id: "school-year", label: "Năm học", href: "/thiet-lap/nam-hoc" },
-      { id: "kpi-cycle", label: "Chu kỳ KPI", href: "/thiet-lap/chu-ky-kpi" },
-      { id: "organization", label: "Cơ cấu tổ chức", href: "/thiet-lap/don-vi" },
-      { id: "position", label: "Chức vụ / Chức danh", href: "/thiet-lap/chuc-vu" },
-      { id: "job-position", label: "Vị trí việc làm", href: "/thiet-lap/vi-tri-viec-lam" },
-      { id: "common-category", label: "Danh mục dùng chung", href: "/danh-muc" },
-      { id: "kpi-category", label: "Danh mục chỉ tiêu KPI", href: "/thiet-lap/danh-muc-kpi" },
-    ],
-  },
-
-  {
-    id: "goal-kpi", label: "② Mục tiêu & KPI", href: "/define", icon: "◎",
-    children: [
-      { id: "perspective", label: "Quản lý phối cảnh", href: "/muc-tieu/phoi-canh" },
-      { id: "strategic-goal", label: "Mục tiêu chiến lược", href: "/muc-tieu" },
-      { id: "kpi-indicator", label: "Chỉ tiêu KPI", href: "/chi-tieu-kpi" },
-      { id: "kpi-set", label: "Bộ chỉ tiêu KPI", href: "/muc-tieu/bo-chi-tieu-kpi" },
-      { id: "kpi-template", label: "Bộ KPI mẫu", href: "/muc-tieu/kpi-mau" },
-      { id: "target-group", label: "Nhóm đối tượng", href: "/muc-tieu/nhom-doi-tuong" },
-      { id: "kpi-import", label: "Import dữ liệu", href: "/muc-tieu/import" },
-    ],
-  },
-
-  {
-    id: "deployment", label: "③ Phân giao & Kế hoạch", href: "/deploy", icon: "↗",
-    children: [
-      { id: "assign-work", label: "Giao việc / Phân giao", href: "/giao-viec" },
-      { id: "unit-plan", label: "Kế hoạch KPI đơn vị", href: "/ke-hoach/don-vi" },
-      { id: "department-plan", label: "Kế hoạch KPI bộ phận", href: "/ke-hoach/bo-phan" },
-      { id: "kpi-registration", label: "Đăng ký KPI / nhiệm vụ", href: "/dang-ky" },
-      { id: "plan-version", label: "Phiên bản kế hoạch", href: "/ke-hoach/phien-ban" },
-    ],
-  },
-
-  {
-    id: "execution", label: "④ Thực thi & Theo dõi", href: "/execute", icon: "↗",
-    children: [
-      { id: "my-work", label: "Công việc của tôi", href: "/cong-viec-cua-toi" },
-      { id: "progress", label: "Cập nhật tiến độ", href: "/tien-do" },
-      { id: "evidence", label: "Minh chứng", href: "/minh-chung" },
-      { id: "personal-dashboard", label: "Dashboard cá nhân", href: "/dashboard/ca-nhan" },
-      { id: "unit-dashboard", label: "Dashboard đơn vị", href: "/dashboard/don-vi" },
-      { id: "leader-dashboard", label: "Dashboard lãnh đạo", href: "/dashboard/lanh-dao" },
-      { id: "deadline-alert", label: "Cảnh báo & Deadline", href: "/canh-bao" },
-    ],
-  },
-
-  {
-    id: "evaluation", label: "⑤ Đánh giá & Phê duyệt", href: "/evaluation", icon: "★",
-    children: [
-      { id: "evaluation-main", label: "Đánh giá", href: "/danh-gia" },
-      { id: "unit-evaluation", label: "Đánh giá đơn vị", href: "/danh-gia/don-vi" },
-      { id: "personal-evaluation", label: "Đánh giá cá nhân", href: "/danh-gia/ca-nhan" },
-      { id: "review-council", label: "Hội đồng rà soát", href: "/danh-gia/hoi-dong" },
-      { id: "ranking", label: "Tính điểm & Xếp loại", href: "/danh-gia/xep-loai" },
-      { id: "approval", label: "Phê duyệt", href: "/danh-gia/phe-duyet" },
-      { id: "explanation", label: "Khiếu nại / Giải trình", href: "/danh-gia/giai-trinh" },
-    ],
-  },
-
-  {
-    id: "reporting", label: "⑥ Báo cáo & Kết thúc", href: "/reporting", icon: "▤",
-    children: [
-      { id: "report-main", label: "Báo cáo & Thống kê", href: "/bao-cao" },
-      { id: "trend", label: "Xu hướng & Dự báo", href: "/bao-cao/xu-huong" },
-      { id: "archive", label: "Lưu trữ hồ sơ KPI", href: "/bao-cao/luu-tru" },
-      { id: "periodic-report", label: "Báo cáo định kỳ", href: "/bao-cao/dinh-ky" },
-    ],
-  },
-
-  {
-    id: "administration", label: "Quản trị", href: "/admin", icon: "♙",
-    children: [
-      { id: "users", label: "Người dùng", href: "/thiet-lap/nguoi-dung", roles: ["ADMIN"] },
-      { id: "roles", label: "Vai trò & phân quyền", href: "/thiet-lap/vai-tro", roles: ["ADMIN"] },
-      { id: "notifications", label: "Thông báo", href: "/quan-tri/thong-bao", roles: ["ADMIN"] },
-      { id: "audit-log", label: "Nhật ký hệ thống", href: "/quan-tri/nhat-ky", roles: ["ADMIN"] },
-      { id: "security", label: "Bảo mật", href: "/quan-tri/bao-mat", roles: ["ADMIN"] },
-      { id: "system-config", label: "Cấu hình hệ thống", href: "/thiet-lap/he-thong", roles: ["ADMIN"] },
-    ],
-  },
-
-  {
-    id: "support", label: "Hỗ trợ", href: "/support", icon: "?",
-    children: [
-      { id: "support-request", label: "Yêu cầu hỗ trợ", href: "/ho-tro/yeu-cau" },
-      { id: "architecture", label: "Kiến trúc hệ thống", href: "/ho-tro/kien-truc" },
-      { id: "role-guide", label: "Hướng dẫn vai trò", href: "/ho-tro/huong-dan" },
-    ],
-  },
+  { id:"dashboard", label:"Tổng quan", href:"/dashboard", icon:"▦" },
+  { id:"function-group-1", label:"1. Quản trị Danh mục", href:"/chuc-nang/1", icon:"⚙", children:[{ id:"f1-danh-muc-don-vi-tinh", label:"Danh mục đơn vị tính", href:"/chuc-nang/1/danh-muc-don-vi-tinh" }, { id:"f1-danh-muc-chu-ky", label:"Danh mục chu kỳ", href:"/chuc-nang/1/danh-muc-chu-ky" }, { id:"f1-danh-muc-dieu-kien-danh-gia", label:"Danh mục Điều kiện đánh giá", href:"/chuc-nang/1/danh-muc-dieu-kien-danh-gia" }, { id:"f1-danh-muc-linh-vuc-kpi", label:"Danh mục Lĩnh vực KPI", href:"/chuc-nang/1/danh-muc-linh-vuc-kpi" }, { id:"f1-danh-muc-linh-vuc-cong-tac", label:"Danh mục Lĩnh vực Công tác", href:"/chuc-nang/1/danh-muc-linh-vuc-cong-tac" }, { id:"f1-danh-muc-kpi", label:"Danh mục KPI", href:"/chuc-nang/1/danh-muc-kpi" }, { id:"f1-danh-muc-don-vi", label:"Danh mục Đơn vị", href:"/chuc-nang/1/danh-muc-don-vi" }] },
+  { id:"function-group-2", label:"Kế hoạch năm", href:"/chuc-nang/2/ke-hoach-nam", icon:"▣" },
+  { id:"function-group-3", label:"3. Quản lý mục tiêu (Cascade KPI)", href:"/chuc-nang/3", icon:"◎", children:[{ id:"f3-cay-muc-tieu-da-cap-goal-tree", label:"Cây mục tiêu đa cấp (Goal Tree)", href:"/chuc-nang/3/cay-muc-tieu-da-cap-goal-tree" }, { id:"f3-phan-ra-muc-tieu-goal-cascading", label:"Phân rã mục tiêu (Goal Cascading)", href:"/chuc-nang/3/phan-ra-muc-tieu-goal-cascading" }, { id:"f3-phan-hoi-muc-tieu-bottom-up-feedback", label:"Phản hồi mục tiêu (Bottom-up feedback)", href:"/chuc-nang/3/phan-hoi-muc-tieu-bottom-up-feedback" }] },
+  { id:"function-group-4", label:"4. Kho dữ liệu KPI", href:"/chuc-nang/4", icon:"▤", children:[{ id:"f4-thong-so-cau-hinh-kpi-kpi-metadata", label:"Thông số cấu hình KPI (KPI Metadata)", href:"/chuc-nang/4/thong-so-cau-hinh-kpi-kpi-metadata" }, { id:"f4-lich-su-bien-dong-kpi", label:"Lịch sử biến động KPI", href:"/chuc-nang/4/lich-su-bien-dong-kpi" }, { id:"f4-quan-ly-minh-chung-so", label:"Quản lý Minh chứng số", href:"/chuc-nang/4/quan-ly-minh-chung-so" }] },
+  { id:"function-group-5", label:"5. Trục tích hợp dữ liệu (Integration Hub)", href:"/chuc-nang/5", icon:"⇄", children:[{ id:"f5-tich-hop-he-thong-dao-tao", label:"Tích hợp hệ thống Đào tạo", href:"/chuc-nang/5/tich-hop-he-thong-dao-tao" }, { id:"f5-tich-hop-he-thong-eoffice", label:"Tích hợp hệ thống eOffice", href:"/chuc-nang/5/tich-hop-he-thong-eoffice" }, { id:"f5-tich-hop-he-thong-nckh", label:"Tích hợp hệ thống NCKH", href:"/chuc-nang/5/tich-hop-he-thong-nckh" }, { id:"f5-tich-hop-he-thong-nhan-su", label:"Tích hợp hệ thống Nhân sự", href:"/chuc-nang/5/tich-hop-he-thong-nhan-su" }, { id:"f5-tich-hop-he-thong-tai-chinh", label:"Tích hợp hệ thống Tài chính", href:"/chuc-nang/5/tich-hop-he-thong-tai-chinh" }, { id:"f5-tich-hop-he-thong-khao-thi-va-dbcl", label:"Tích hợp hệ thống Khảo thí & ĐBCL", href:"/chuc-nang/5/tich-hop-he-thong-khao-thi-va-dbcl" }] },
+  { id:"function-group-6", label:"6. Chu trình Đánh giá & Cải tiến liên tục", href:"/chuc-nang/6", icon:"★", children:[{ id:"f6-danh-gia-va-tu-danh-gia-kpi", label:"Đánh giá & Tự đánh giá KPI", href:"/chuc-nang/6/danh-gia-va-tu-danh-gia-kpi" }, { id:"f6-xep-loai-chat-luong-tu-dong", label:"Xếp loại chất lượng tự động", href:"/chuc-nang/6/xep-loai-chat-luong-tu-dong" }, { id:"f6-phan-tich-nguyen-nhan-va-cai-tien-pdca", label:"Phân tích nguyên nhân & Cải tiến (PDCA)", href:"/chuc-nang/6/phan-tich-nguyen-nhan-va-cai-tien-pdca" }, { id:"f6-cai-tien-muc-tieu-va-cap-nhat-chi-tieu-moi", label:"Cải tiến mục tiêu & Cập nhật chỉ tiêu mới", href:"/chuc-nang/6/cai-tien-muc-tieu-va-cap-nhat-chi-tieu-moi" }] },
+  { id:"function-group-7", label:"7. Hệ thống eOffice phối hợp hằng ngày", href:"/chuc-nang/7", icon:"↗", children:[{ id:"f7-quan-ly-giao-viec-va-phoi-hop-6-ro", label:"Quản lý Giao việc & Phối hợp (6 Rõ)", href:"/chuc-nang/7/quan-ly-giao-viec-va-phoi-hop-6-ro" }, { id:"f7-nhat-ky-tien-do-cong-viec-mau-b", label:"Nhật ký tiến độ công việc (Mẫu B)", href:"/chuc-nang/7/nhat-ky-tien-do-cong-viec-mau-b" }, { id:"f7-don-doc-cong-viec-leo-thang-3-cap-do", label:"Đôn đốc công việc leo thang 3 cấp độ", href:"/chuc-nang/7/don-doc-cong-viec-leo-thang-3-cap-do" }, { id:"f7-lich-cong-tac-nhac-viec-va-thong-bao", label:"Lịch công tác, Nhắc việc & Thông báo", href:"/chuc-nang/7/lich-cong-tac-nhac-viec-va-thong-bao" }] },
+  { id:"function-group-8", label:"8. Báo cáo & Dashboard điều hành", href:"/chuc-nang/8", icon:"▥", children:[{ id:"f8-he-thong-13-dashboard-chuyen-nganh", label:"Hệ thống 13 Dashboard chuyên ngành", href:"/chuc-nang/8/he-thong-13-dashboard-chuyen-nganh" }, { id:"f8-dashboard-diem-kpi", label:"Dashboard Điểm KPI", href:"/chuc-nang/8/dashboard-diem-kpi" }, { id:"f8-xuat-bao-cao-bieu-mau-quy-chuan", label:"Xuất báo cáo biểu mẫu quy chuẩn", href:"/chuc-nang/8/xuat-bao-cao-bieu-mau-quy-chuan" }] },
 ];

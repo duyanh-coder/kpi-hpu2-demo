@@ -56,7 +56,7 @@ export default function GiaoViecPage() {
 
   return (
     <AppLayout>
-      <section className="page-intro">
+      <section className="page-intro theme-giao-viec">
         <div>
           <h2>Giao việc / Phân giao</h2>
           <p>Phân rã chỉ tiêu KPI thành nhiệm vụ và giao cho đơn vị hoặc cá nhân thực hiện.</p>
@@ -64,14 +64,14 @@ export default function GiaoViecPage() {
         <Link href="/giao-viec/moi" className="btn btn-primary">+ Giao việc mới</Link>
       </section>
 
-      <section className="task-summary">
+      <section className="task-summary theme-giao-viec">
         <article><span>Tổng công việc</span><strong>{summary.total}</strong><small>Năm học 2026 – 2027</small></article>
         <article><span>Đang thực hiện</span><strong>{summary.inProgress}</strong><small>Có cập nhật tiến độ</small></article>
         <article><span>Đã hoàn thành</span><strong>{summary.completed}</strong><small>Đủ điều kiện tổng hợp</small></article>
         <article><span>Quá hạn</span><strong>{summary.overdue}</strong><small>Cần xử lý ưu tiên</small></article>
       </section>
 
-      <section className="panel task-browser">
+      <section className="panel task-browser theme-giao-viec">
         <div className="task-toolbar">
           <input
             className="task-search"

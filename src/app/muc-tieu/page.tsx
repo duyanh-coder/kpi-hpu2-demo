@@ -3,7 +3,7 @@ import AppLayout from "@/components/layout/AppLayout";
 export default function Page() {
   return (
     <AppLayout>
-      <section className="page-intro">
+      <section className="page-intro theme-muc-tieu">
         <div>
           <h2>Mục tiêu</h2>
           <p>Thiết lập và theo dõi các mục tiêu, chỉ tiêu/KPI.</p>

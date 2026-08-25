@@ -1,0 +1,4 @@
+"use client";
+import {useState} from "react";
+import AppLayout from "@/components/layout/AppLayout";
+export default function LuuTru(){const [m,setM]=useState("");return <AppLayout><section className="page-intro"><div><h2>Lưu trữ hồ sơ công việc</h2><p>Kho lưu trữ Demo cho phiếu giao việc, nhật ký tiến độ, kết quả và minh chứng.</p></div><button className="btn btn-primary" onClick={()=>setM("Đã tạo hồ sơ lưu trữ Mock Data.")}>+ Tạo hồ sơ</button></section>{m&&<div className="task-form-message">{m}</div>}<section className="panel"><table><thead><tr><th>Mã hồ sơ</th><th>Loại</th><th>Nội dung</th><th>Trạng thái</th></tr></thead><tbody>{[["HS-001","Phiếu giao việc","OFF-2026-001","Đã lưu"],["HS-002","Nhật ký tiến độ","OFF-2026-002","Đã lưu"],["HS-003","Bộ minh chứng","EV-101","Đã kiểm tra"]].map(x=><tr key={x[0]}>{x.map((y,i)=><td key={i}>{y}</td>)}</tr>)}</tbody></table></section></AppLayout>}

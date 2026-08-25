@@ -1,13 +1,19 @@
 "use client";
-import {useState} from "react"; import {useRouter} from "next/navigation";
+import {useState} from "react"; import {useRouter, useSearchParams} from "next/navigation";
 import AppLayout from "@/components/layout/AppLayout";
 import {HPU2_KPIS} from "@/data/organizations/hpu2/kpis";
 import {MOCK_UNITS} from "@/data/common/setup";
+import {HPU2_ANNUAL_WORK_PLAN_2026_2027} from "@/data/organizations/hpu2/annual-work-plan";
+import BackNavigation from "@/components/navigation/BackNavigation";
 
 export default function DangKyMoi(){
- const router=useRouter(); const [type,setType]=useState("KPI"); const [kpi,setKpi]=useState(""); const [message,setMessage]=useState("");
+ const router=useRouter();
+ const params=useSearchParams();
+ const planId=params.get("planId"); const [type,setType]=useState("KPI"); const [kpi,setKpi]=useState(""); const [message,setMessage]=useState("");
  return <AppLayout>
- <section className="page-intro"><div><h2>Tạo đăng ký mới</h2><p>Đăng ký chỉ tiêu KPI hoặc nhiệm vụ và gửi hồ sơ để xem xét, phê duyệt.</p></div><button className="btn btn-secondary" onClick={()=>router.push("/dang-ky")}>← Danh sách</button></section>
+ <section className="page-intro theme-dang-ky"><div><h2>Tạo đăng ký mới</h2><p>Đăng ký chỉ tiêu KPI hoặc nhiệm vụ và gửi hồ sơ để xem xét, phê duyệt.</p></div><BackNavigation fallbackHref="/dang-ky" label="Quay lại đăng ký" /></section>
+ {planId && (() => { const plan = HPU2_ANNUAL_WORK_PLAN_2026_2027.find(x=>x.id===planId); return plan ? <div className="workflow-context"><b>Liên kết kế hoạch năm</b><span>#{plan.no} · {plan.title}</span><small>KPI: {plan.kpiCodes.join(", ") || "Chưa gắn KPI trực tiếp"}</small></div> : null; })()}
+
  <form className="registration-form" onSubmit={e=>{e.preventDefault();setMessage("Đăng ký đã được tạo ở chế độ Mock Data và chuyển sang trạng thái Chờ phê duyệt.");}}>
  <section className="panel form-section"><div className="form-section-title"><span className="form-step">01</span><div><h3>Thông tin đăng ký</h3><p>Xác định loại đăng ký và chỉ tiêu liên quan.</p></div></div>
  <div className="form-grid"><label className="form-field"><span>Loại đăng ký *</span><select value={type} onChange={e=>setType(e.target.value)}><option value="KPI">Đăng ký KPI</option><option value="NHIEM_VU">Đăng ký nhiệm vụ</option></select></label>

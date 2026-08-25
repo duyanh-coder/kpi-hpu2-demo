@@ -1,0 +1,3 @@
+import AppLayout from "@/components/layout/AppLayout";
+const events=[["26/08/2026","09:00","Rà soát KPI đơn vị","Phòng TCCB"],["27/08/2026","14:00","Thẩm định minh chứng","Hội đồng KPI"],["31/08/2026","16:00","Chốt nhiệm vụ tháng 8","Ban Giám hiệu"]];
+export default function Lich(){return <AppLayout><section className="page-intro"><div><h2>Lịch công tác</h2><p>Lịch điều hành tuần/tháng liên kết với nhiệm vụ và các mốc KPI.</p></div></section><section className="panel"><table><thead><tr><th>Ngày</th><th>Giờ</th><th>Sự kiện</th><th>Đơn vị</th></tr></thead><tbody>{events.map(x=><tr key={x.join("-")}>{x.map((y,i)=><td key={i}>{y}</td>)}</tr>)}</tbody></table></section></AppLayout>}

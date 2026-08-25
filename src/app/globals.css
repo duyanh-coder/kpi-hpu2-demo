@@ -1021,3 +1021,1377 @@ header,
     display: none !important;
   }
 }
+
+
+/* =========================================================
+   Prototype 04.3.1
+   Stable native submenu: <details> / <summary>
+   Keeps the 04.2.3 native mobile drawer unchanged.
+   ========================================================= */
+
+.nav-tree {
+  display: block;
+}
+
+.nav-tree > summary {
+  list-style: none;
+}
+
+.nav-tree > summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-parent {
+  width: 100%;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.nav-parent .nav-label {
+  flex: 1 1 auto;
+}
+
+.nav-parent .nav-chevron {
+  margin-left: auto;
+  transition: transform .18s ease;
+}
+
+.nav-tree[open] > .nav-parent .nav-chevron {
+  transform: rotate(180deg);
+}
+
+.nav-tree .nav-children {
+  display: grid !important;
+}
+
+@media (max-width: 800px) {
+  .nav-parent {
+    min-height: 50px;
+  }
+
+  .nav-child {
+    display: flex !important;
+    align-items: center;
+    min-height: 46px;
+    touch-action: manipulation;
+  }
+}
+
+
+/* =========================================================
+   Prototype 04.3.2 – Shared Back Navigation
+   ========================================================= */
+
+.back-navigation {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.back-navigation:hover {
+  background: #f8f1ef;
+  border-color: rgba(154, 43, 32, .35);
+}
+
+.back-navigation:active {
+  transform: translateX(-2px);
+}
+
+.page-back-row {
+  flex-basis: 100%;
+  margin-bottom: 12px;
+}
+
+.page-intro:has(.page-back-row) {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 800px) {
+  .back-navigation {
+    min-height: 44px;
+    padding: 9px 14px;
+  }
+
+  .page-back-row {
+    margin-bottom: 8px;
+  }
+
+  .page-intro:has(.page-back-row) > .page-back-row {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   Prototype 04.3.3 – Mobile back navigation + smooth menu
+   ========================================================= */
+
+/* Explicit parent navigation is more reliable on mobile/WebView. */
+.back-navigation {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Smooth native drawer. Keeps the proven 04.2.3 checkbox architecture. */
+@media (max-width: 800px) {
+  .sidebar {
+    transition:
+      transform .42s cubic-bezier(.22, .8, .25, 1),
+      visibility 0s linear .42s !important;
+    will-change: transform;
+  }
+
+  #mobile-menu-toggle:checked ~ .sidebar {
+    transition: transform .42s cubic-bezier(.22, .8, .25, 1) !important;
+  }
+
+  .mobile-menu-backdrop {
+    transition:
+      opacity .32s ease,
+      visibility 0s linear .32s !important;
+    will-change: opacity;
+  }
+
+  #mobile-menu-toggle:checked ~ .mobile-menu-backdrop {
+    transition: opacity .32s ease !important;
+  }
+
+  /* Gentle motion for navigation controls when the drawer is visible. */
+  #mobile-menu-toggle:checked ~ .sidebar .brand {
+    animation: menu-brand-in .34s cubic-bezier(.22,.8,.25,1) both;
+  }
+
+  #mobile-menu-toggle:checked ~ .sidebar .sidebar-nav {
+    animation: menu-content-in .42s .05s cubic-bezier(.22,.8,.25,1) both;
+  }
+
+  .nav-item,
+  .nav-child {
+    transition:
+      background-color .18s ease,
+      color .18s ease,
+      transform .18s ease,
+      box-shadow .18s ease;
+  }
+
+  .nav-parent:active,
+  .nav-child:active,
+  .nav-item:active {
+    transform: scale(.985);
+  }
+
+  /* Native <details> submenu opening animation. */
+  .nav-tree[open] > .nav-children {
+    transform-origin: top;
+    animation: submenu-open .26s cubic-bezier(.22,.8,.25,1) both;
+  }
+
+  .nav-tree[open] > .nav-parent .nav-chevron {
+    transition: transform .26s cubic-bezier(.22,.8,.25,1);
+  }
+}
+
+@keyframes menu-brand-in {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes menu-content-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes submenu-open {
+  from { opacity: 0; transform: translateY(-7px) scaleY(.97); }
+  to { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .mobile-menu-backdrop,
+  .nav-tree[open] > .nav-children,
+  .nav-parent .nav-chevron,
+  .nav-item,
+  .nav-child {
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* =========================================================
+   Prototype 04.4 – HPU2 Visual Theme / Semantic UI Tokens
+   Use semantic classes: .theme-giao-viec, .theme-dang-ky...
+   ========================================================= */
+
+:root {
+  /* Brand */
+  --hpu2-primary: #8f3029;
+  --hpu2-primary-dark: #6f211d;
+  --hpu2-primary-soft: #f8ecea;
+
+  /* Semantic feature colors */
+  --feature-giao-viec: #b65b2d;
+  --feature-giao-viec-soft: #fff0e8;
+  --feature-giao-viec-shadow: rgba(182, 91, 45, .18);
+
+  --feature-dang-ky: #2f7d68;
+  --feature-dang-ky-soft: #eaf7f1;
+  --feature-dang-ky-shadow: rgba(47, 125, 104, .18);
+
+  --feature-danh-gia: #4b68a8;
+  --feature-danh-gia-soft: #eef2ff;
+  --feature-danh-gia-shadow: rgba(75, 104, 168, .18);
+
+  --feature-muc-tieu: #8a5e9e;
+  --feature-muc-tieu-soft: #f6eff9;
+  --feature-muc-tieu-shadow: rgba(138, 94, 158, .18);
+
+  --feature-thiet-lap: #5f7487;
+  --feature-thiet-lap-soft: #eef3f6;
+  --feature-thiet-lap-shadow: rgba(95, 116, 135, .18);
+
+  --feature-bao-cao: #b0872f;
+  --feature-bao-cao-soft: #fff8e6;
+  --feature-bao-cao-shadow: rgba(176, 135, 47, .18);
+
+  /* Common elevation */
+  --shadow-sm: 0 4px 12px rgba(45, 30, 26, .07);
+  --shadow-md: 0 10px 28px rgba(45, 30, 26, .10);
+  --shadow-lg: 0 18px 45px rgba(45, 30, 26, .14);
+}
+
+/* ---------- Base surfaces ---------- */
+.card,
+.panel,
+.content-card,
+.data-card {
+  border: 1px solid rgba(112, 76, 68, .12);
+  box-shadow: var(--shadow-sm);
+}
+
+.card:hover,
+.panel:hover,
+.content-card:hover,
+.data-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- Table visual hierarchy ---------- */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+thead th,
+.table thead th {
+  background: linear-gradient(135deg, var(--hpu2-primary), var(--hpu2-primary-dark));
+  color: #fff;
+  font-weight: 750;
+  letter-spacing: .01em;
+  border-color: rgba(255,255,255,.12) !important;
+  box-shadow: inset 0 -1px 0 rgba(0,0,0,.10);
+}
+
+thead th:first-child {
+  border-top-left-radius: 9px;
+}
+
+thead th:last-child {
+  border-top-right-radius: 9px;
+}
+
+tbody tr {
+  transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+tbody tr:hover {
+  background: #fff8f6 !important;
+  box-shadow: inset 3px 0 0 var(--hpu2-primary);
+}
+
+/* ---------- Generic panel/card header ---------- */
+.card-header,
+.panel-header,
+.content-card-header,
+.section-header {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--hpu2-primary-soft), #fff);
+  border-bottom: 1px solid rgba(143, 48, 41, .13);
+  box-shadow: 0 5px 14px rgba(143, 48, 41, .06);
+}
+
+.card-header::before,
+.panel-header::before,
+.content-card-header::before,
+.section-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background: var(--hpu2-primary);
+}
+
+/* ---------- Semantic feature themes ---------- */
+.theme-giao-viec {
+  --feature-accent: var(--feature-giao-viec);
+  --feature-soft: var(--feature-giao-viec-soft);
+  --feature-shadow: var(--feature-giao-viec-shadow);
+}
+
+.theme-dang-ky {
+  --feature-accent: var(--feature-dang-ky);
+  --feature-soft: var(--feature-dang-ky-soft);
+  --feature-shadow: var(--feature-dang-ky-shadow);
+}
+
+.theme-danh-gia {
+  --feature-accent: var(--feature-danh-gia);
+  --feature-soft: var(--feature-danh-gia-soft);
+  --feature-shadow: var(--feature-danh-gia-shadow);
+}
+
+.theme-muc-tieu {
+  --feature-accent: var(--feature-muc-tieu);
+  --feature-soft: var(--feature-muc-tieu-soft);
+  --feature-shadow: var(--feature-muc-tieu-shadow);
+}
+
+.theme-thiet-lap {
+  --feature-accent: var(--feature-thiet-lap);
+  --feature-soft: var(--feature-thiet-lap-soft);
+  --feature-shadow: var(--feature-thiet-lap-shadow);
+}
+
+.theme-bao-cao {
+  --feature-accent: var(--feature-bao-cao);
+  --feature-soft: var(--feature-bao-cao-soft);
+  --feature-shadow: var(--feature-bao-cao-shadow);
+}
+
+/* Accent a whole feature section without hard-coded page CSS */
+.theme-giao-viec .card-header,
+.theme-giao-viec .panel-header,
+.theme-giao-viec .section-header,
+.theme-dang-ky .card-header,
+.theme-dang-ky .panel-header,
+.theme-dang-ky .section-header,
+.theme-danh-gia .card-header,
+.theme-danh-gia .panel-header,
+.theme-danh-gia .section-header,
+.theme-muc-tieu .card-header,
+.theme-muc-tieu .panel-header,
+.theme-muc-tieu .section-header,
+.theme-thiet-lap .card-header,
+.theme-thiet-lap .panel-header,
+.theme-thiet-lap .section-header,
+.theme-bao-cao .card-header,
+.theme-bao-cao .panel-header,
+.theme-bao-cao .section-header {
+  background: linear-gradient(135deg, var(--feature-soft), #fff);
+  border-bottom-color: color-mix(in srgb, var(--feature-accent) 20%, transparent);
+  box-shadow: 0 6px 18px var(--feature-shadow);
+}
+
+.theme-giao-viec .card-header::before,
+.theme-giao-viec .panel-header::before,
+.theme-giao-viec .section-header::before,
+.theme-dang-ky .card-header::before,
+.theme-dang-ky .panel-header::before,
+.theme-dang-ky .section-header::before,
+.theme-danh-gia .card-header::before,
+.theme-danh-gia .panel-header::before,
+.theme-danh-gia .section-header::before,
+.theme-muc-tieu .card-header::before,
+.theme-muc-tieu .panel-header::before,
+.theme-muc-tieu .section-header::before,
+.theme-thiet-lap .card-header::before,
+.theme-thiet-lap .panel-header::before,
+.theme-thiet-lap .section-header::before,
+.theme-bao-cao .card-header::before,
+.theme-bao-cao .panel-header::before,
+.theme-bao-cao .section-header::before {
+  background: var(--feature-accent);
+}
+
+/* Strong feature cards for dashboard / action blocks */
+.feature-card,
+.function-card {
+  position: relative;
+  overflow: hidden;
+  border-top: 4px solid var(--feature-accent, var(--hpu2-primary));
+  background: linear-gradient(145deg, #fff, var(--feature-soft, #fafafa));
+  box-shadow: 0 8px 22px var(--feature-shadow, rgba(143,48,41,.10));
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.feature-card:hover,
+.function-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 32px var(--feature-shadow, rgba(143,48,41,.16));
+}
+
+/* Compact status/pill visual */
+.status-pill,
+.badge-soft {
+  border: 1px solid color-mix(in srgb, var(--feature-accent, var(--hpu2-primary)) 25%, transparent);
+  background: var(--feature-soft, var(--hpu2-primary-soft));
+  color: var(--feature-accent, var(--hpu2-primary));
+  box-shadow: 0 3px 8px var(--feature-shadow, rgba(143,48,41,.08));
+}
+
+/* Page title block can opt into a feature identity */
+.page-intro.theme-giao-viec,
+.page-intro.theme-dang-ky,
+.page-intro.theme-danh-gia,
+.page-intro.theme-muc-tieu,
+.page-intro.theme-thiet-lap,
+.page-intro.theme-bao-cao {
+  background: linear-gradient(135deg, var(--feature-soft), #fff 72%);
+  border: 1px solid color-mix(in srgb, var(--feature-accent) 18%, transparent);
+  border-left: 5px solid var(--feature-accent);
+  border-radius: 12px;
+  box-shadow: 0 10px 25px var(--feature-shadow);
+}
+
+/* Mobile: keep depth but reduce motion */
+@media (max-width: 800px) {
+  .card:hover,
+  .panel:hover,
+  .content-card:hover,
+  .data-card:hover,
+  .feature-card:hover,
+  .function-card:hover {
+    transform: none;
+  }
+
+  thead th,
+  .table thead th {
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+
+/* =========================================================
+   Prototype 04.4.1 – Theme visible on current page structure
+   ========================================================= */
+
+/* Native <a> BackNavigation: make the touch target a top interactive layer. */
+.back-navigation {
+  position: relative;
+  z-index: 20;
+  pointer-events: auto !important;
+  text-decoration: none;
+  isolation: isolate;
+}
+
+@media (max-width: 800px) {
+  .page-back-row,
+  .page-intro > .back-navigation {
+    position: relative;
+    z-index: 30;
+    pointer-events: auto !important;
+  }
+}
+
+/* Current Giao việc / Đăng ký summary cards */
+.theme-giao-viec.task-summary article,
+.theme-dang-ky.registration-summary article {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--feature-accent) 18%, transparent);
+  background: linear-gradient(145deg, #fff, var(--feature-soft));
+  box-shadow: 0 8px 22px var(--feature-shadow);
+}
+
+.theme-giao-viec.task-summary article::before,
+.theme-dang-ky.registration-summary article::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--feature-accent);
+}
+
+/* Existing business panels get a real colored header strip even when
+   the original markup has no .panel-header element. */
+.theme-giao-viec.task-browser,
+.theme-dang-ky.registration-panel,
+.theme-danh-gia.empty-state {
+  position: relative;
+  overflow: hidden;
+  border-top: 4px solid var(--feature-accent);
+  box-shadow: 0 12px 28px var(--feature-shadow);
+}
+
+.theme-giao-viec.task-browser::before,
+.theme-dang-ky.registration-panel::before,
+.theme-danh-gia.empty-state::before {
+  content: "";
+  display: block;
+  height: 44px;
+  margin: -1px -1px 14px;
+  padding: 0 18px;
+  line-height: 44px;
+  background: linear-gradient(135deg, var(--feature-accent), color-mix(in srgb, var(--feature-accent) 75%, #000));
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  box-shadow: 0 6px 16px var(--feature-shadow);
+}
+
+.theme-giao-viec.task-browser::before { content: "DANH SÁCH CÔNG VIỆC"; }
+.theme-dang-ky.registration-panel::before { content: "DANH SÁCH ĐĂNG KÝ"; }
+.theme-danh-gia.empty-state::before { content: "ĐÁNH GIÁ KẾT QUẢ"; }
+
+/* Existing tables: feature-specific headers override the global brand color. */
+.theme-giao-viec .task-table thead th,
+.theme-dang-ky .registration-table thead th {
+  background: linear-gradient(135deg, var(--feature-accent), color-mix(in srgb, var(--feature-accent) 78%, #000)) !important;
+  box-shadow: 0 5px 12px var(--feature-shadow);
+}
+
+/* Toolbar/filter surfaces */
+.theme-giao-viec .task-toolbar,
+.theme-dang-ky .registration-toolbar {
+  border: 1px solid color-mix(in srgb, var(--feature-accent) 16%, transparent);
+  background: var(--feature-soft);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+}
+
+/* Existing page intro is now visibly themed on all feature pages. */
+.page-intro.theme-giao-viec,
+.page-intro.theme-dang-ky,
+.page-intro.theme-danh-gia,
+.page-intro.theme-muc-tieu,
+.page-intro.theme-thiet-lap,
+.page-intro.theme-bao-cao {
+  padding: 18px 20px;
+}
+
+/* Theme-specific primary CTA without changing the global brand button. */
+.theme-giao-viec .btn-primary,
+.theme-dang-ky .btn-primary,
+.theme-danh-gia .btn-primary,
+.theme-muc-tieu .btn-primary,
+.theme-thiet-lap .btn-primary,
+.theme-bao-cao .btn-primary {
+  background: var(--feature-accent);
+  box-shadow: 0 8px 18px var(--feature-shadow);
+}
+
+/* Mobile spacing for generated panel headers */
+@media (max-width: 800px) {
+  .theme-giao-viec.task-browser::before,
+  .theme-dang-ky.registration-panel::before,
+  .theme-danh-gia.empty-state::before {
+    height: 42px;
+    line-height: 42px;
+    margin-bottom: 10px;
+    padding: 0 14px;
+  }
+
+  .page-intro.theme-giao-viec,
+  .page-intro.theme-dang-ky,
+  .page-intro.theme-danh-gia,
+  .page-intro.theme-muc-tieu,
+  .page-intro.theme-thiet-lap,
+  .page-intro.theme-bao-cao {
+    padding: 14px;
+  }
+}
+
+
+/* =========================================================
+   Prototype 04.4.2 – UNIFIED HPU2 PRIMARY COLOR
+   One primary color for the entire application.
+   ========================================================= */
+
+:root {
+  --hpu2-primary: #8f3029;
+  --hpu2-primary-dark: #6f211d;
+  --hpu2-primary-soft: #f8ecea;
+  --shadow-primary: rgba(143, 48, 41, 0.15);
+
+  /* All module themes resolve to one HPU2 primary color */
+  --feature-giao-viec: var(--hpu2-primary);
+  --feature-dang-ky: var(--hpu2-primary);
+  --feature-danh-gia: var(--hpu2-primary);
+  --feature-muc-tieu: var(--hpu2-primary);
+  --feature-thiet-lap: var(--hpu2-primary);
+  --feature-bao-cao: var(--hpu2-primary);
+
+  --feature-giao-viec-soft: var(--hpu2-primary-soft);
+  --feature-dang-ky-soft: var(--hpu2-primary-soft);
+  --feature-danh-gia-soft: var(--hpu2-primary-soft);
+  --feature-muc-tieu-soft: var(--hpu2-primary-soft);
+  --feature-thiet-lap-soft: var(--hpu2-primary-soft);
+  --feature-bao-cao-soft: var(--hpu2-primary-soft);
+
+  --feature-giao-viec-shadow: var(--shadow-primary);
+  --feature-dang-ky-shadow: var(--shadow-primary);
+  --feature-danh-gia-shadow: var(--shadow-primary);
+  --feature-muc-tieu-shadow: var(--shadow-primary);
+  --feature-thiet-lap-shadow: var(--shadow-primary);
+  --feature-bao-cao-shadow: var(--shadow-primary);
+}
+
+/* TABLE HEADER: solid primary background + white foreground */
+thead th,
+.table thead th,
+.theme-giao-viec table thead th,
+.theme-dang-ky table thead th,
+.theme-danh-gia table thead th,
+.theme-muc-tieu table thead th,
+.theme-thiet-lap table thead th,
+.theme-bao-cao table thead th,
+.theme-giao-viec .task-table thead th,
+.theme-dang-ky .registration-table thead th {
+  background: var(--hpu2-primary) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: none !important;
+}
+
+/* All semantic themes now share the same accent */
+.theme-giao-viec,
+.theme-dang-ky,
+.theme-danh-gia,
+.theme-muc-tieu,
+.theme-thiet-lap,
+.theme-bao-cao {
+  --feature-accent: var(--hpu2-primary);
+  --feature-soft: var(--hpu2-primary-soft);
+  --feature-shadow: var(--shadow-primary);
+}
+
+/* Unified page/card/panel language */
+.page-intro.theme-giao-viec,
+.page-intro.theme-dang-ky,
+.page-intro.theme-danh-gia,
+.page-intro.theme-muc-tieu,
+.page-intro.theme-thiet-lap,
+.page-intro.theme-bao-cao {
+  background: linear-gradient(135deg, var(--hpu2-primary-soft), #ffffff 72%);
+  border-color: rgba(143, 48, 41, 0.18);
+  border-left-color: var(--hpu2-primary);
+  box-shadow: 0 10px 25px var(--shadow-primary);
+}
+
+.btn-primary,
+.theme-giao-viec .btn-primary,
+.theme-dang-ky .btn-primary,
+.theme-danh-gia .btn-primary,
+.theme-muc-tieu .btn-primary,
+.theme-thiet-lap .btn-primary,
+.theme-bao-cao .btn-primary {
+  background: var(--hpu2-primary);
+  box-shadow: 0 6px 14px var(--shadow-primary);
+}
+
+
+/* =========================================================
+   Prototype 04.5 – Annual Work Plan / Process Integration
+   ========================================================= */
+.annual-plan-intro {
+  background: linear-gradient(135deg, var(--hpu2-primary-soft), #fff 72%);
+  border: 1px solid rgba(143,48,41,.18);
+  border-left: 5px solid var(--hpu2-primary);
+  box-shadow: 0 10px 25px var(--shadow-primary);
+}
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 5px;
+  color: var(--hpu2-primary);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+.annual-plan-flow {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin: 18px 0;
+  overflow-x: auto;
+  padding: 4px 2px 10px;
+}
+.flow-step {
+  min-width: 150px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid rgba(143,48,41,.14);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+}
+.flow-step b {
+  width: 28px; height: 28px; flex: 0 0 28px;
+  display: grid; place-items: center;
+  background: var(--hpu2-primary-soft);
+  color: var(--hpu2-primary);
+  border-radius: 50%;
+  font-size: .72rem;
+}
+.flow-step span { font-size: .88rem; font-weight: 700; line-height: 1.25; }
+.flow-step.active {
+  background: var(--hpu2-primary);
+  color: #fff;
+  border-color: var(--hpu2-primary);
+  box-shadow: 0 8px 20px var(--shadow-primary);
+}
+.flow-step.active b { background: rgba(255,255,255,.2); color: #fff; }
+.flow-arrow { align-self: center; color: var(--hpu2-primary); font-size: 1.3rem; font-weight: 800; }
+
+.annual-plan-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.annual-plan-summary article {
+  padding: 16px;
+  border: 1px solid rgba(143,48,41,.13);
+  border-top: 4px solid var(--hpu2-primary);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.annual-plan-summary span, .annual-plan-summary small { display:block; color:#6b625f; }
+.annual-plan-summary strong { display:block; color:var(--hpu2-primary); font-size:1.6rem; margin:4px 0; }
+
+.annual-plan-panel {
+  overflow: hidden;
+  border-top: 4px solid var(--hpu2-primary);
+  box-shadow: 0 12px 28px rgba(45,30,26,.10);
+}
+.annual-plan-toolbar {
+  display: flex;
+  gap: 10px;
+  padding: 14px;
+  background: var(--hpu2-primary-soft);
+  border-bottom: 1px solid rgba(143,48,41,.13);
+}
+.annual-plan-toolbar input, .annual-plan-toolbar select {
+  min-height: 40px;
+  border: 1px solid rgba(143,48,41,.2);
+  border-radius: 8px;
+  background:#fff;
+  padding: 0 12px;
+  color:#342a28;
+}
+.annual-plan-toolbar input { flex: 1; min-width: 260px; }
+.annual-plan-result {
+  display:flex; justify-content:space-between; gap:12px;
+  padding:10px 14px; font-size:.88rem; border-bottom:1px solid #eee;
+}
+.annual-plan-table-wrap { overflow:auto; }
+.annual-plan-table { width:100%; min-width:1250px; font-size:.9rem; }
+.annual-plan-table th {
+  background: var(--hpu2-primary) !important;
+  color:#fff !important;
+  padding: 11px 10px;
+  text-align:left;
+  vertical-align:middle;
+}
+.annual-plan-table td {
+  padding: 11px 10px;
+  vertical-align:top;
+  border-bottom:1px solid rgba(80,60,55,.10);
+  line-height:1.45;
+}
+.annual-plan-table tbody tr:hover { background:#fff8f6 !important; }
+.annual-plan-table .center { text-align:center; }
+.plan-title { min-width: 300px; font-weight: 600; }
+.deadline-cell { white-space: nowrap; font-weight:700; color:var(--hpu2-primary); }
+.kpi-code-list { display:flex; flex-wrap:wrap; gap:5px; }
+.kpi-code-list span {
+  padding:3px 7px; border-radius:5px;
+  background:var(--hpu2-primary-soft);
+  color:var(--hpu2-primary); font-size:.78rem; font-weight:800;
+  border:1px solid rgba(143,48,41,.16);
+}
+.muted { color:#9a918e; }
+.btn-sm { padding:7px 10px; font-size:.8rem; white-space:nowrap; }
+.btn-outline { border:1px solid var(--hpu2-primary); color:var(--hpu2-primary); background:#fff; text-decoration:none; }
+.btn-outline:hover { background:var(--hpu2-primary); color:#fff; }
+
+@media (max-width: 900px) {
+  .annual-plan-summary { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .annual-plan-toolbar { flex-wrap:wrap; }
+  .annual-plan-toolbar input { width:100%; flex-basis:100%; }
+  .annual-plan-toolbar select { flex:1; min-width:160px; }
+  .annual-plan-result { flex-direction:column; }
+  .flow-step { min-width:140px; }
+}
+@media (max-width: 560px) {
+  .annual-plan-summary { grid-template-columns: 1fr 1fr; gap:9px; }
+  .annual-plan-summary article { padding:12px; }
+  .annual-plan-summary strong { font-size:1.35rem; }
+  .annual-plan-toolbar select { width:100%; flex-basis:100%; }
+}
+
+
+/* =========================================================
+   Prototype 04.6 – Full KPI Lifecycle UI
+   One HPU2 primary color, responsive, workflow-centered.
+   ========================================================= */
+.process-intro{background:linear-gradient(135deg,var(--hpu2-primary-soft),#fff 72%);border-left:5px solid var(--hpu2-primary);box-shadow:0 10px 25px var(--shadow-primary)}
+.lifecycle-grid{display:grid;grid-template-columns:repeat(8,minmax(130px,1fr));gap:8px;margin:18px 0;overflow-x:auto}
+.lifecycle-card{min-height:92px;padding:13px;text-decoration:none;border:1px solid rgba(143,48,41,.15);border-radius:10px;background:#fff;color:#4a3d3a;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:8px;justify-content:center;position:relative}
+.lifecycle-card b{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--hpu2-primary-soft);color:var(--hpu2-primary);font-size:.78rem}
+.lifecycle-card span{font-size:.82rem;font-weight:700;line-height:1.25}
+.lifecycle-card.active,.lifecycle-card:hover{background:var(--hpu2-primary);color:#fff;border-color:var(--hpu2-primary);box-shadow:0 10px 24px var(--shadow-primary)}
+.lifecycle-card.active b,.lifecycle-card:hover b{background:rgba(255,255,255,.2);color:#fff}
+.process-columns{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:16px;margin-bottom:18px}
+.panel-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;border-bottom:1px solid rgba(143,48,41,.12);background:var(--hpu2-primary-soft)}
+.panel-section-heading h3{margin:0;color:var(--hpu2-primary);font-size:.95rem}
+.panel-section-heading span{font-size:.78rem;color:#777}
+.cascade-tree{padding:18px;display:grid;gap:9px}.cascade-node{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #eee1df;border-radius:8px;background:#fff}.cascade-node i{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:var(--hpu2-primary);color:#fff;font-style:normal;font-size:.75rem}.cascade-node span{font-weight:700;font-size:.87rem}
+.warehouse-grid{padding:18px;display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.warehouse-grid a{padding:12px;text-decoration:none;border:1px solid rgba(143,48,41,.14);border-radius:8px;color:#4b403d;background:#fff;font-size:.82rem}.warehouse-grid a:hover{background:var(--hpu2-primary-soft);color:var(--hpu2-primary)}
+.eoffice-flow{padding:15px;display:grid;gap:6px}.eoffice-flow a{display:grid;grid-template-columns:28px 1fr 15px;align-items:center;gap:8px;padding:10px 11px;border:1px solid rgba(143,48,41,.13);border-radius:8px;text-decoration:none;color:#493f3c;background:#fff}.eoffice-flow a b{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--hpu2-primary);color:#fff;font-size:.75rem}.eoffice-flow a span{font-size:.82rem;font-weight:700}.eoffice-flow a:last-child i{display:none}
+.integration-strip{margin-bottom:18px;border:1px solid rgba(143,48,41,.13);border-radius:10px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.integration-mini-list{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:12px}.integration-mini-list a{padding:10px;text-decoration:none;border:1px solid #eee1df;border-radius:8px;display:grid;gap:4px;color:#493f3c}.integration-mini-list b{font-size:.82rem}.integration-mini-list span,.integration-mini-list small{font-size:.72rem;color:#777}
+.unified-primary-card{border-top:4px solid var(--hpu2-primary);text-decoration:none;color:inherit}.process-stats{margin:18px 0}
+.approval-summary,.evaluation-summary,.report-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.approval-summary article,.evaluation-summary article,.report-kpi-grid article{padding:15px;background:#fff;border:1px solid rgba(143,48,41,.12);border-top:4px solid var(--hpu2-primary);border-radius:9px;box-shadow:var(--shadow-sm)}.approval-summary span,.evaluation-summary span,.report-kpi-grid span{display:block;color:#777;font-size:.8rem}.approval-summary strong,.evaluation-summary strong,.report-kpi-grid strong{display:block;margin-top:5px;color:var(--hpu2-primary);font-size:1.55rem}
+.approval-list{padding:5px}.approval-row{display:grid;grid-template-columns:100px 1fr auto auto;gap:15px;align-items:center;padding:15px;border-bottom:1px solid #eee7e5}.approval-type{padding:6px 8px;border-radius:5px;background:var(--hpu2-primary-soft);color:var(--hpu2-primary);font-size:.73rem;font-weight:800;text-align:center}.approval-content{display:grid;gap:4px}.approval-content b{font-size:.75rem;color:var(--hpu2-primary)}.approval-content strong{font-size:.92rem}.approval-content span,.approval-content small{font-size:.76rem;color:#777}.approval-actions{display:flex;gap:6px;flex-wrap:wrap}
+.btn-danger{border:1px solid #b5483e;background:#fff;color:#a73a31}.btn-danger:hover{background:#a73a31;color:#fff}
+.workflow-status{display:inline-flex;align-items:center;justify-content:center;padding:5px 8px;border-radius:999px;font-size:.72rem;font-weight:800;white-space:nowrap}.status-pending{background:#fff4d7;color:#8b6508}.status-approved{background:#e7f4ea;color:#286c3c}.status-revision{background:#fcebea;color:#9e3932}.status-rejected{background:#f2e5e4;color:#71322d}
+.eoffice-stepper{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0}.eoffice-stepper div{padding:10px;text-align:center;border:1px solid rgba(143,48,41,.14);border-radius:9px;background:#fff;font-size:.82rem;font-weight:700}.eoffice-stepper b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--hpu2-primary-soft);color:var(--hpu2-primary);margin-right:6px}.eoffice-stepper .active{background:var(--hpu2-primary);color:#fff}.eoffice-stepper .active b{background:rgba(255,255,255,.2);color:#fff}
+.execution-toolbar{display:flex;gap:10px;padding:14px;background:var(--hpu2-primary-soft);border-bottom:1px solid rgba(143,48,41,.13)}.execution-toolbar input,.execution-toolbar select{height:40px;padding:0 11px;border:1px solid rgba(143,48,41,.18);border-radius:7px;background:#fff;font:inherit}.execution-toolbar input{flex:1}.execution-table-wrap{overflow:auto}.execution-table{width:100%;min-width:1150px;border-collapse:collapse}.execution-table th{background:var(--hpu2-primary)!important;color:#fff!important;padding:11px;text-align:left}.execution-table td{padding:11px;border-bottom:1px solid #eee;vertical-align:top}.execution-table td span{display:block;margin-top:4px;color:#777;font-size:.76rem}.mini-progress{display:inline-block;width:75px;height:7px;background:#eee;border-radius:999px;overflow:hidden;margin-right:7px}.mini-progress i{display:block;height:100%;background:var(--hpu2-primary)}.office-new{background:#f2eff0;color:#665e5c}.office-accepted{background:#fff3d9;color:#86650b}.office-in_progress{background:#e9edf8;color:#415683}.office-completed{background:#e5f3e8;color:#286c3c}.office-returned{background:#fbe8e7;color:#9f3933}
+.workflow-context{padding:13px 15px;margin-bottom:14px;border:1px solid rgba(143,48,41,.16);border-left:4px solid var(--hpu2-primary);background:var(--hpu2-primary-soft);border-radius:8px;display:grid;gap:4px}.workflow-context b{color:var(--hpu2-primary);font-size:.8rem}.workflow-context span{font-weight:700}.workflow-context small{color:#777}
+.evidence-table,.evaluation-table,.ranking-table,.pdca-panel table{width:100%;border-collapse:collapse}.evidence-table th,.evaluation-table th,.ranking-table th,.pdca-panel th{background:var(--hpu2-primary)!important;color:#fff!important;padding:11px;text-align:left}.evidence-table td,.evaluation-table td,.ranking-table td,.pdca-panel td{padding:11px;border-bottom:1px solid #eee;vertical-align:top}.evidence-table td span,.evaluation-table td span{display:block;color:#777;font-size:.75rem;margin-top:4px}.evidence-verified{background:#e5f3e8;color:#286c3c}.evidence-pending{background:#fff3d9;color:#86650b}.evidence-rejected{background:#fbe8e7;color:#9f3933}.score-badge{display:inline-grid;place-items:center;width:42px;height:30px;border-radius:7px;background:var(--hpu2-primary-soft);color:var(--hpu2-primary)}
+.rank-number{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--hpu2-primary-soft);color:var(--hpu2-primary)}.ranking-score{color:var(--hpu2-primary);font-size:1.08rem}.ranking-status{background:var(--hpu2-primary-soft);color:var(--hpu2-primary)}
+.report-board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.report-board article{padding:14px;background:#fff;border:1px solid rgba(143,48,41,.12);border-radius:9px;box-shadow:var(--shadow-sm)}.report-board b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--hpu2-primary);color:#fff;font-size:.7rem}.report-board strong{display:block;margin:8px 0}.report-board span{font-size:.8rem;color:#777}.report-bar{height:8px;background:#eee;border-radius:99px;overflow:hidden}.report-bar i{display:block;height:100%;background:var(--hpu2-primary)}
+.integration-card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.integration-card-grid article{display:flex;align-items:center;gap:12px;padding:16px;background:#fff;border:1px solid rgba(143,48,41,.12);border-radius:10px;box-shadow:var(--shadow-sm)}.integration-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:9px;background:var(--hpu2-primary);color:#fff}.integration-card-grid strong,.integration-card-grid span,.integration-card-grid small{display:block}.integration-card-grid span,.integration-card-grid small{color:#777;font-size:.78rem;margin-top:3px}
+.feature-demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.feature-action-list{padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:9px}.feature-action{display:flex;align-items:center;gap:9px;padding:12px;background:#fff;border:1px solid rgba(143,48,41,.12);border-radius:8px;cursor:pointer;font:inherit;text-align:left}.feature-action b{color:var(--hpu2-primary)}.feature-action:hover{background:var(--hpu2-primary-soft)}.feature-data-list{padding:16px;display:grid;gap:7px}.feature-data-list div{display:flex;justify-content:space-between;gap:10px;padding:10px;border-bottom:1px solid #eee;font-size:.82rem}.feature-data-list b{color:var(--hpu2-primary);font-size:.72rem}.pdca-panel{overflow:auto}
+
+@media(max-width:1100px){.process-columns{grid-template-columns:1fr}.integration-mini-list{grid-template-columns:repeat(3,1fr)}.approval-row{grid-template-columns:90px 1fr auto}.approval-actions{grid-column:2/-1}.report-board{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:800px){.lifecycle-grid{grid-template-columns:repeat(8,160px)}.approval-summary,.evaluation-summary,.report-kpi-grid{grid-template-columns:repeat(2,1fr)}.eoffice-stepper{overflow-x:auto;grid-template-columns:repeat(5,180px)}.integration-mini-list{grid-template-columns:repeat(2,1fr)}.report-board,.integration-card-grid,.feature-demo-grid{grid-template-columns:1fr}.feature-action-list{grid-template-columns:1fr}.approval-row{grid-template-columns:80px 1fr}.approval-actions{grid-column:1/-1}.approval-row>.workflow-status{grid-column:2}}
+@media(max-width:560px){.approval-summary,.evaluation-summary,.report-kpi-grid{grid-template-columns:1fr 1fr}.integration-mini-list{grid-template-columns:1fr}.annual-plan-flow{padding-bottom:5px}.process-columns{gap:12px}}
+
+/* =========================================================
+   Prototype 04.7 – UI driven by Excel function analysis
+   ========================================================= */
+.analysis-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.analysis-summary-card{display:flex;align-items:center;gap:10px;padding:13px 14px;background:#fff;border:1px solid rgba(143,48,41,.12);border-left:4px solid var(--hpu2-primary);border-radius:9px;text-decoration:none;color:#3f3532;box-shadow:var(--shadow-sm)}.analysis-summary-card>b{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--hpu2-primary);color:#fff;font-size:.72rem}.analysis-summary-card strong,.analysis-summary-card span{display:block}.analysis-summary-card strong{font-size:.82rem}.analysis-summary-card span{font-size:.72rem;color:#777;margin-top:3px}.analysis-info-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0 0 18px}.analysis-info-strip div{padding:12px;background:var(--hpu2-primary-soft);border:1px solid rgba(143,48,41,.12);border-radius:8px}.analysis-info-strip b{display:block;color:var(--hpu2-primary);font-size:1.2rem}.analysis-info-strip span{display:block;color:#6d625e;font-size:.74rem;line-height:1.3;margin-top:3px}.function-hero-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-bottom:16px}.function-action-cards{padding:14px;display:grid;gap:8px}.function-action-cards button{display:flex;align-items:flex-start;gap:10px;padding:12px 13px;text-align:left;border:1px solid rgba(143,48,41,.12);background:#fff;border-radius:8px;cursor:pointer;font:inherit}.function-action-cards button:hover{background:var(--hpu2-primary-soft)}.function-action-cards b{width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;border-radius:50%;background:var(--hpu2-primary);color:#fff;font-size:.7rem}.function-action-cards span{font-size:.85rem;line-height:1.45}.function-text-block{padding:15px;display:grid;gap:6px;white-space:pre-wrap;font-size:.84rem;line-height:1.5}.function-data-table{overflow:auto}.function-data-table table{width:100%;min-width:900px;border-collapse:collapse}.function-data-table th{background:var(--hpu2-primary)!important;color:#fff!important;padding:10px;text-align:left}.function-data-table td{padding:10px;border-bottom:1px solid #eee;vertical-align:top;font-size:.82rem}.function-chip-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:15px}.function-chip-grid div{padding:10px;border:1px solid rgba(143,48,41,.12);border-radius:8px;background:#fff}.function-chip-grid b{color:var(--hpu2-primary);display:block}.function-chip-grid span{font-size:.8rem}.function-card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:15px}.function-card-grid div{padding:13px;border:1px solid rgba(143,48,41,.12);border-radius:8px;background:#fff}.function-card-grid b,.function-card-grid span,.function-card-grid small{display:block}.function-card-grid span,.function-card-grid small{font-size:.75rem;color:#777;margin-top:3px}.function-data-empty{padding:20px;color:#756d69;background:#faf7f6;border-radius:8px;margin:15px}@media(max-width:1000px){.analysis-summary-grid{grid-template-columns:repeat(2,1fr)}.analysis-info-strip{grid-template-columns:repeat(3,1fr)}.function-hero-grid{grid-template-columns:1fr}}@media(max-width:560px){.analysis-summary-grid{grid-template-columns:1fr}.analysis-info-strip{grid-template-columns:repeat(2,1fr)}.function-card-grid,.function-chip-grid{grid-template-columns:1fr}}
+
+.function-data-table table{border-collapse:separate;border-spacing:0}.function-data-table th:first-child{border-top-left-radius:6px}.function-data-table th:last-child{border-top-right-radius:6px}.function-action-cards button:active{transform:translateY(1px)}
+
+
+/* Prototype 04.7.1 – restore dashboard visualizations */
+.stat-card{text-decoration:none;color:inherit}
+.analysis-info-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 20px}.analysis-info-strip>div{padding:11px 13px;border:1px solid rgba(143,48,41,.12);border-left:3px solid var(--hpu2-primary);border-radius:8px;background:#fff}.analysis-info-strip b{display:block;color:var(--hpu2-primary);font-size:18px}.analysis-info-strip span{font-size:11px;color:#756d69;line-height:1.35}.kpi-overview{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}.kpi-overview-metric{padding:14px;border-radius:9px;background:var(--hpu2-primary-soft);border:1px solid rgba(143,48,41,.11)}.kpi-overview-metric.warning{background:#fff7ef;border-color:#efd6bf}.kpi-overview-metric span,.kpi-overview-metric small{display:block;color:#777;font-size:11px}.kpi-overview-metric strong{display:block;color:var(--hpu2-primary);font-size:24px;margin:2px 0}.kpi-overview-metric.warning strong{color:#a7631c}.kpi-bars{display:grid;gap:10px}.kpi-bar-row{display:grid;grid-template-columns:40px 1fr 42px;align-items:center;gap:8px;font-size:11px}.kpi-bar-row div{height:8px;border-radius:99px;background:#eee;overflow:hidden}.kpi-bar-row i{display:block;height:100%;background:var(--hpu2-primary);border-radius:99px}.kpi-bar-row b{color:#666;text-align:right}.lifecycle-mini-list{display:grid;gap:6px;padding-top:12px}.lifecycle-mini-list a{display:grid;grid-template-columns:27px 1fr 18px;align-items:center;gap:8px;padding:9px 10px;border:1px solid rgba(143,48,41,.11);border-radius:8px;text-decoration:none;color:#493f3c;background:#fff;font-size:12px}.lifecycle-mini-list a b{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:var(--hpu2-primary-soft);color:var(--hpu2-primary);font-size:10px}.lifecycle-mini-list a:hover{background:var(--hpu2-primary-soft)}
+@media(max-width:900px){.analysis-info-strip{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.analysis-info-strip{grid-template-columns:1fr}.kpi-overview{grid-template-columns:1fr}}
+
+/* =========================================================
+   Prototype 04.7.2 – Navigation density / compact brand
+   ========================================================= */
+
+/* Compact brand area: keep the logo/title visible without consuming menu space. */
+.sidebar .brand {
+  min-height: 86px;
+  padding: 10px 12px 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: left;
+}
+
+.sidebar .brand-logo {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+}
+
+.sidebar .brand-system {
+  margin-top: 0;
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: .01em;
+  color: var(--primary);
+  max-width: 155px;
+}
+
+.sidebar .sidebar-nav {
+  padding: 8px 8px 12px;
+}
+
+/* Top-level menu items are separated by subtle dividers. */
+.sidebar .sidebar-nav > a.nav-item,
+.sidebar .sidebar-nav > .nav-tree {
+  border-bottom: 1px solid #eee7e4;
+}
+
+.sidebar .sidebar-nav > a.nav-item {
+  margin: 0;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.sidebar .sidebar-nav > .nav-tree {
+  margin: 0;
+  padding-bottom: 1px;
+}
+
+.sidebar .sidebar-nav > .nav-tree > summary.nav-parent {
+  margin: 0;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+/* Parent menu remains visually stronger, child menu is slightly denser. */
+.sidebar .nav-item {
+  gap: 9px;
+  min-height: 38px;
+  font-size: 13px;
+}
+
+.sidebar .nav-icon {
+  width: 18px;
+  font-size: 14px;
+}
+
+.sidebar .nav-children {
+  margin: 1px 0 5px 18px;
+  padding: 2px 0 2px 9px;
+  border-left: 2px solid #eadad7;
+  gap: 1px;
+}
+
+.sidebar .nav-child {
+  padding: 6px 8px;
+  font-size: 12px;
+  line-height: 1.3;
+  border-bottom: 1px solid #f1ecea;
+  border-radius: 5px;
+}
+
+.sidebar .nav-child:last-child {
+  border-bottom: 0;
+}
+
+.sidebar .sidebar-collapse {
+  padding: 11px 18px;
+  min-height: 42px;
+}
+
+/* Mobile drawer inherits the compact brand and dense menu. */
+@media (max-width: 800px) {
+  .mobile-drawer-panel .brand,
+  .sidebar .brand {
+    min-height: 72px;
+    padding: 8px 11px;
+  }
+
+  .mobile-drawer-panel .brand-logo,
+  .sidebar .brand-logo {
+    width: 46px;
+    height: 46px;
+    flex-basis: 46px;
+  }
+
+  .mobile-drawer-panel .brand-system,
+  .sidebar .brand-system {
+    font-size: 10px;
+    max-width: 190px;
+  }
+
+  .mobile-drawer-panel .sidebar-nav,
+  .sidebar .sidebar-nav {
+    padding: 6px 7px 12px;
+  }
+}
+
+/* =========================================================
+   Prototype 04.7.2 – Function page is an operating screen,
+   not a descriptive two-card layout.
+   ========================================================= */
+
+.function-page-intro {
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.function-page-intro .page-back-row {
+  flex-basis: 100%;
+  margin-bottom: 1px;
+}
+
+.function-toolbar {
+  padding: 0;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.function-toolbar-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 14px;
+  background: var(--hpu2-primary-soft);
+  border-bottom: 1px solid rgba(143,48,41,.12);
+}
+
+.function-toolbar-title {
+  display: grid;
+  gap: 2px;
+  min-width: 185px;
+}
+
+.function-toolbar-title strong {
+  color: var(--primary);
+  font-size: 12px;
+}
+
+.function-toolbar-title span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.function-toolbar-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.function-editor {
+  padding: 0;
+  overflow: hidden;
+  margin-bottom: 14px;
+  border-top: 3px solid var(--primary);
+}
+
+.function-editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 15px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+
+.function-editor-header h3,
+.function-data-header h3 {
+  margin: 2px 0 0;
+  font-size: 14px;
+}
+
+.function-editor-body {
+  padding: 15px;
+}
+
+.function-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 12px 14px;
+}
+
+.function-form-field {
+  display: grid;
+  gap: 6px;
+}
+
+.function-form-field span {
+  font-size: 11px;
+  font-weight: 700;
+  color: #555;
+}
+
+.function-form-field input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  outline: none;
+  font: inherit;
+  font-size: 12px;
+  background: #fff;
+}
+
+.function-form-field input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(156,42,35,.07);
+}
+
+.function-action-message {
+  padding: 14px;
+  border: 1px dashed rgba(143,48,41,.22);
+  border-radius: 8px;
+  background: #fffaf9;
+}
+
+.function-action-message strong {
+  color: var(--primary);
+}
+
+.function-action-message p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.function-editor-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 11px 15px;
+  border-top: 1px solid #eee7e4;
+  background: #fcfbfa;
+}
+
+.function-save-success {
+  margin-right: auto;
+  color: #2d7a4a;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.function-data-panel {
+  padding: 0;
+  overflow: hidden;
+}
+
+.function-data-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 15px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+
+.function-data-header input {
+  width: min(300px, 100%);
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font: inherit;
+  font-size: 11px;
+}
+
+.function-data-table-wrap {
+  overflow: auto;
+}
+
+.function-data-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.function-data-table th {
+  background: var(--primary) !important;
+  color: #fff !important;
+  padding: 9px 11px;
+  text-align: left;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.function-data-table td {
+  padding: 10px 11px;
+  border-bottom: 1px solid #eee7e4;
+  vertical-align: top;
+  color: #514947;
+}
+
+.function-data-table tbody tr:hover {
+  background: #fffafa;
+}
+
+.function-data-table td:first-child {
+  width: 48px;
+  text-align: center;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.function-data-empty {
+  padding: 28px 18px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.function-data-empty strong {
+  color: #55504e;
+}
+
+.function-data-empty p {
+  margin: 6px 0 0;
+}
+
+@media (max-width: 800px) {
+  .function-toolbar-main {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .function-toolbar-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .function-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .function-data-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .function-data-header input {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   Prototype 04.7.3 – Restore original brand header
+   Keep menu compact; keep logo above title as before.
+   ========================================================= */
+.sidebar .brand {
+  min-height: 150px !important;
+  padding: 20px 18px 16px !important;
+  display: block !important;
+  text-align: center !important;
+}
+
+.sidebar .brand-logo {
+  width: 72px !important;
+  height: 72px !important;
+  display: block !important;
+  margin: 0 auto !important;
+}
+
+.sidebar .brand-system {
+  margin-top: 8px !important;
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0 !important;
+  color: var(--primary) !important;
+  max-width: none !important;
+  text-align: center !important;
+}
+
+@media (max-width: 800px) {
+  .mobile-drawer-panel .brand,
+  .sidebar .brand {
+    min-height: 128px !important;
+    padding: 16px 12px 12px !important;
+    display: block !important;
+    text-align: center !important;
+  }
+
+  .mobile-drawer-panel .brand-logo,
+  .sidebar .brand-logo {
+    width: 62px !important;
+    height: 62px !important;
+    margin: 0 auto !important;
+  }
+
+  .mobile-drawer-panel .brand-system,
+  .sidebar .brand-system {
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+    max-width: none !important;
+    margin-top: 7px !important;
+    text-align: center !important;
+  }
+}
+
+
+/* =========================================================
+   Prototype 04.7.4 – Function tabs workspace
+   Menu = Chức năng | Tabs = Thao tác trong cột Mô tả
+   ========================================================= */
+.function-workspace{padding:0;overflow:hidden}
+.function-tabs{display:flex;align-items:stretch;gap:0;overflow-x:auto;background:#fff;border-bottom:1px solid rgba(143,48,41,.15)}
+.function-tabs button{position:relative;flex:0 0 auto;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px;border:0;border-right:1px solid rgba(143,48,41,.10);background:#fff;color:#665c58;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.function-tabs button span{width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#f1e9e7;color:var(--primary);font-size:.68rem;font-weight:800}
+.function-tabs button:hover{background:#faf6f5}
+.function-tabs button.active{background:var(--primary);color:#fff}
+.function-tabs button.active span{background:rgba(255,255,255,.2);color:#fff}
+.function-tabs button.active:after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:var(--primary);transform:translateX(-50%) rotate(45deg)}
+.function-workspace .function-toolbar{padding:16px 18px 0}
+.function-workspace .function-editor{margin:14px 18px 18px;border:1px solid rgba(143,48,41,.14);border-radius:10px;overflow:hidden;background:#fff}
+.function-workspace .function-data-panel{margin:0 18px 18px;border:1px solid rgba(143,48,41,.14);border-radius:10px;overflow:hidden;background:#fff}
+.function-editor-header{background:var(--hpu2-primary-soft)}
+.function-editor-header span,.function-data-header span{display:block;font-size:.76rem;color:var(--muted);margin-top:3px}
+.function-approval-actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn-danger{border:1px solid #b53b35;background:#fff;color:#a72f2a;border-radius:7px;min-height:38px;padding:0 14px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.table-action{border:1px solid var(--primary);background:#fff;color:var(--primary);border-radius:6px;padding:5px 9px;font:inherit;font-size:.72rem;font-weight:700;cursor:pointer}
+@media(max-width:800px){
+  .function-tabs button{min-height:48px;padding:0 14px;font-size:.78rem}
+  .function-workspace .function-toolbar{padding:12px 12px 0}
+  .function-workspace .function-editor,.function-workspace .function-data-panel{margin-left:12px;margin-right:12px}
+}
+
+
+/* Prototype 04.7.5 – CRUD for Quản trị Danh mục */
+.category-crud{padding:0;overflow:hidden}
+.crud-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:20px 22px;border-bottom:1px solid rgba(143,48,41,.12);background:linear-gradient(180deg,#fff,#fcfaf9)}
+.crud-header h3{margin:4px 0 5px;font-size:1.15rem}
+.crud-header p{margin:0;color:var(--muted);font-size:.84rem}
+.crud-form-card,.crud-list-card{padding:18px 22px 22px}
+.crud-form-title{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid rgba(143,48,41,.1);margin-bottom:18px}
+.crud-form-title h3{margin:0;font-size:1rem}
+.crud-form-actions{display:flex;justify-content:flex-end;gap:10px;padding-top:18px}
+.crud-row-actions{white-space:nowrap}
+.crud-row-actions button{border:1px solid rgba(143,48,41,.28);background:#fff;color:var(--primary);border-radius:6px;padding:5px 10px;margin-right:6px;font:inherit;font-size:.74rem;font-weight:700;cursor:pointer}
+.crud-row-actions button:hover{background:var(--hpu2-primary-soft)}
+.crud-row-actions button.delete{color:#a72f2a;border-color:rgba(167,47,42,.3)}
+.crud-row-actions button.delete:hover{background:#fff1f0}
+.crud-status{display:inline-flex;padding:4px 8px;border-radius:999px;font-size:.72rem;font-weight:700}
+.crud-status.active{background:#e8f5ed;color:#247044}
+.crud-status.inactive{background:#f2eeee;color:#7a6965}
+.crud-actions-col{text-align:center}.empty-row{text-align:center;padding:28px!important;color:var(--muted)}
+@media(max-width:700px){
+  .crud-header{padding:16px;align-items:stretch;flex-direction:column}
+  .crud-header .btn-primary{width:100%}
+  .crud-form-card,.crud-list-card{padding:14px}
+  .crud-form-title{align-items:flex-start;flex-direction:column}
+}

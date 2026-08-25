@@ -1,10 +1,12 @@
 "use client";
 
 import { FormEvent, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import AppLayout from "@/components/layout/AppLayout";
 import { HPU2_KPIS } from "@/data/organizations/hpu2/kpis";
 import { MOCK_UNITS, MOCK_USERS } from "@/data/common/setup";
+import { HPU2_ANNUAL_WORK_PLAN_2026_2027 } from "@/data/organizations/hpu2/annual-work-plan";
+import BackNavigation from "@/components/navigation/BackNavigation";
 
 const priorityOptions = [
   { value: "HIGH", label: "Cao" },
@@ -14,6 +16,8 @@ const priorityOptions = [
 
 export default function GiaoViecMoiPage() {
   const router = useRouter();
+  const params = useSearchParams();
+  const planId = params.get("planId");
   const [kpiCode, setKpiCode] = useState("");
   const [unitId, setUnitId] = useState("");
   const [assigneeId, setAssigneeId] = useState("");
@@ -53,16 +57,16 @@ export default function GiaoViecMoiPage() {
 
   return (
     <AppLayout>
-      <section className="page-intro">
+      <section className="page-intro theme-giao-viec">
         <div>
           <h2>Giao việc mới</h2>
           <p>Tạo nhiệm vụ từ chỉ tiêu KPI và phân giao cho đơn vị hoặc cá nhân thực hiện.</p>
         </div>
 
-        <button className="btn btn-secondary" type="button" onClick={() => router.push("/giao-viec")}>
-          ← Quay lại danh sách
-        </button>
+        <BackNavigation fallbackHref="/giao-viec" label="Quay lại giao việc" />
       </section>
+
+      {planId && (() => { const plan = HPU2_ANNUAL_WORK_PLAN_2026_2027.find(x=>x.id===planId); return plan ? <div className="workflow-context"><b>Phân giao từ Kế hoạch công tác năm</b><span>#{plan.no} · {plan.title}</span><small>{plan.kpiCodes.length ? `KPI: ${plan.kpiCodes.join(", ")}` : "Nhiệm vụ chưa có mã KPI trực tiếp"}</small></div> : null; })()}
 
       <form className="task-form" onSubmit={handleSubmit}>
         <section className="panel form-section">

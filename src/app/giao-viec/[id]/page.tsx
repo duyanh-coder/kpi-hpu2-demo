@@ -7,6 +7,7 @@ import AppLayout from "@/components/layout/AppLayout";
 import StatusBadge from "@/components/ui/StatusBadge";
 import { tasks } from "@/data/organizations/hpu2/tasks";
 import { HPU2_KPIS } from "@/data/organizations/hpu2/kpis";
+import BackNavigation from "@/components/navigation/BackNavigation";
 
 type Evidence = {
   id: string;
@@ -33,7 +34,7 @@ export default function TaskDetailPage() {
       <AppLayout>
         <section className="panel task-not-found">
           <h2>Không tìm thấy công việc</h2>
-          <Link href="/giao-viec" className="btn btn-primary">Quay lại danh sách</Link>
+          <BackNavigation fallbackHref="/giao-viec" label="Quay lại danh sách" />
         </section>
       </AppLayout>
     );
@@ -61,7 +62,7 @@ export default function TaskDetailPage() {
 
   return (
     <AppLayout>
-      <section className="page-intro">
+      <section className="page-intro theme-giao-viec">
         <div>
           <div className="task-breadcrumb">Giao việc / Phân giao <span>/</span> {task.code}</div>
           <h2>{task.title}</h2>
@@ -69,7 +70,7 @@ export default function TaskDetailPage() {
         </div>
 
         <div className="task-detail-actions">
-          <button className="btn btn-secondary" onClick={() => router.push("/giao-viec")}>← Danh sách</button>
+          <BackNavigation fallbackHref="/giao-viec" label="Quay lại giao việc" />
           <button className="btn btn-primary" onClick={() => setProgress(100)}>Hoàn thành công việc</button>
         </div>
       </section>

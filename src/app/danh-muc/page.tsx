@@ -3,7 +3,7 @@ import AppLayout from "@/components/layout/AppLayout";
 export default function Page() {
   return (
     <AppLayout>
-      <section className="page-intro">
+      <section className="page-intro theme-thiet-lap">
         <div>
           <h2>Danh mục dùng chung</h2>
           <p>Các danh mục nền tảng có thể tái sử dụng cho nhiều đơn vị.</p>

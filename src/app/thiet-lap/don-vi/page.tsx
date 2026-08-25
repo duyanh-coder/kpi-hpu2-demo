@@ -1,11 +1,12 @@
 import AppLayout from "@/components/layout/AppLayout";
 import SetupTable from "@/components/setup/SetupTable";
 import { MOCK_UNITS } from "@/data/common/setup";
+import BackNavigation from "@/components/navigation/BackNavigation";
 
 export default function DonViPage() {
   return (
     <AppLayout>
-      <section className="page-intro">
+      <section className="page-intro theme-thiet-lap"><div className="page-back-row"><BackNavigation fallbackHref="/dashboard" label="Quay lại" /></div>
         <div><h2>Thiết lập đơn vị</h2><p>Quản lý cơ cấu tổ chức và đơn vị sử dụng chung trong toàn hệ thống.</p></div>
         <button className="btn btn-primary">+ Thêm đơn vị</button>
       </section>
